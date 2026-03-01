@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="164" pageHeight="595" columnWidth="124" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" isIgnorePagination="true" uuid="42cd10e4-642b-4124-8646-3090b2a4ef47">
+	<property name="ireport.zoom" value="3.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="176"/>
+	<parameter name="kode" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="tunai" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="kembalian" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT tr_jual.tanggal, pengguna.nama_pengguna, detail_tr_jual.nama_produk, produk.harga_jual_per_barang,
+detail_tr_jual.jumlah, detail_tr_jual.total_harga_jual, tr_jual.total_item, tr_jual.total_harga AS total, tr_jual.harga_diskon
+FROM detail_tr_jual JOIN tr_jual ON detail_tr_jual.id_tr_jual = tr_jual.id_tr_jual 
+JOIN produk ON detail_tr_jual.id_produk = produk.id_produk JOIN pengguna ON 
+tr_jual.id_pengguna = pengguna.id_pengguna Where detail_tr_jual.id_tr_jual = $P{kode};]]>
+	</queryString>
+	<field name="tanggal" class="java.time.LocalDateTime">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nama_pengguna" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="nama_produk" class="java.lang.String">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="harga_jual_per_barang" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="jumlah" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="total_harga_jual" class="java.lang.Float">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="total_item" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<field name="total" class="java.lang.Integer"/>
+	<field name="harga_diskon" class="java.lang.Integer">
+		<fieldDescription><![CDATA[]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="179" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="116" width="124" height="16" uuid="cf4d5d49-92c0-4f02-aa51-b82f17dece86"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Toko Amanah Busana]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="103" width="124" height="13" uuid="ee2de0ba-abb7-42e7-aca2-2f1b682a2544"/>
+				<text><![CDATA[====================================]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="132" width="124" height="33" uuid="6bbdc292-d2ae-430b-8bc7-bbf5bb48d630"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<text><![CDATA[Jl. Ahmad Yani No.120B, Payaman, Kec. Nganjuk, Kabupaten Nganjuk, Jawa Timur 64418]]></text>
+			</staticText>
+			<image>
+				<reportElement x="0" y="0" width="124" height="179" uuid="73b379da-2bef-41df-a56f-b31724320e97"/>
+				<imageExpression><![CDATA["C:\\Users\\REDMI\\Downloads\\WhatsApp_Image_2024-05-11_at_12.32.06_ed07d566-removebg-preview.png"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="0" y="165" width="124" height="13" uuid="f1c7042f-bdec-4169-9bf3-7dd752e01cc1"/>
+				<text><![CDATA[===============================]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="40" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="1" width="44" height="11" uuid="d550bfbf-f2ce-4da5-9f1f-0470add9e0c5"/>
+				<textElement>
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<text><![CDATA[Id Transaksi : ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="12" width="31" height="14" uuid="3126b13a-4db5-4ed0-a625-b0f372b0d0e6"/>
+				<textElement>
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<text><![CDATA[Petugas :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="26" width="31" height="14" uuid="9a1a81d5-055c-4b61-a2d0-2d79bd6aae5b"/>
+				<textElement>
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<text><![CDATA[Tanggal :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="31" y="12" width="93" height="14" uuid="81a1700a-e790-4a11-835b-a19bccb99abb"/>
+				<textElement>
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nama_pengguna}]]></textFieldExpression>
+			</textField>
+			<textField pattern="EEE, d MMM yyyy HH:mm:ss Z">
+				<reportElement x="31" y="26" width="93" height="14" uuid="53b1552a-3493-4069-b211-852dada11b6e"/>
+				<textElement>
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""+$F{tanggal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="44" y="1" width="80" height="11" uuid="e6df4ded-4502-4cfa-8e9f-3a635045a93b"/>
+				<textElement>
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{kode}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="12" splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="26" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="69" height="11" uuid="6bb2b6df-d93c-409f-a85c-9ae25488d1ef"/>
+				<textElement>
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nama_produk}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="57" y="0" width="67" height="11" uuid="e63f8e47-c708-4434-9dbf-35ea16b98a30"/>
+				<textElement textAlignment="Right">
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{jumlah}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="11" width="57" height="11" uuid="0c17a2a2-d4a7-4200-9c1e-b402b28b887b"/>
+				<textElement>
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{harga_jual_per_barang}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="57" y="11" width="67" height="11" uuid="2b8c3981-b193-48c8-80ec-90514448d668"/>
+				<textElement>
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_harga_jual}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="47" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="23" width="57" height="11" uuid="fe6344af-aab2-44e4-877d-26b8b32d8adb"/>
+				<textElement>
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<text><![CDATA[Bayar  : ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="12" width="57" height="11" uuid="13ebf11c-cf58-4f28-8943-46ff08ca25e3"/>
+				<textElement>
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<text><![CDATA[Diskon  : ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="34" width="57" height="11" uuid="b7a7ee8e-8f9c-491a-88a3-805e2542fa7b"/>
+				<textElement>
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<text><![CDATA[Kembali  : ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="1" width="57" height="11" uuid="492c1de4-4a8a-4cad-85ec-599a3ffaaaaf"/>
+				<textElement>
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<text><![CDATA[Total Belanja  : ]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="57" y="1" width="67" height="11" uuid="6ca80518-9b53-48e1-9c16-7e2391ddf074"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="57" y="12" width="67" height="11" uuid="7bb7072e-9000-40cf-a4cc-042718b108a9"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{harga_diskon}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="57" y="23" width="67" height="11" uuid="26c7f3d8-3036-48cf-8ef7-3de446fc1bf7"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{tunai}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="57" y="34" width="67" height="11" uuid="1524edb8-bff5-435d-bcba-91c362359dec"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{kembalian}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band height="59" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="24" width="124" height="11" uuid="dd2313cc-a881-4a56-b27a-c688d46cc164"/>
+				<textElement textAlignment="Center">
+					<font fontName="Times New Roman" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Terima kasih atas kunjungannya]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="44" width="124" height="13" uuid="dc22c76d-3c26-47e6-ae7a-8a232d4c32c5"/>
+				<text><![CDATA[=====================]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="0" width="124" height="13" uuid="ec621d90-871e-472c-b72f-8e8283c3d55d"/>
+				<text><![CDATA[==============================================]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>
